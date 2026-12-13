@@ -1,0 +1,84 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+hide empty members
+title 任务十九：文件恢复、数据库事务与离线迁移
+package "common.util" {
+ class DbStore {
+  - {static} initialized : boolean
+  - {static} uncertain : boolean
+  - {static} connect() : Connection
+  + {static} initialize() : void
+  + {static} readAll() : Map<Table,List<String[]>>
+  + {static} read(table : Table) : List<String[]>
+  + {static} write(table : Table, rows : List<String[]>) : void
+  + {static} writeAll(tables : Map<Table,List<String[]>>) : void
+ }
+ enum "DbStore.Table" as Table {
+  USER
+  RESOURCE
+  RESERVE
+  ~ name : String
+  ~ columns : String[]
+  + width() : int
+ }
+ class ConfigUtil
+ class FileRecovery {
+  + {static} read(file, parser, key, writer) : List<T>
+  + {static} read(file, parser, key, writer, repairAllowed) : List<T>
+ }
+ interface "FileRecovery.Parser<T>" as Parser {
+  + parse(line : String, number : int) : T
+ }
+ interface "FileRecovery.Writer<T>" as Writer {
+  + write(rows : List<T>) : void
+ }
+ class StorageMigration {
+  + {static} filename(table : Table) : String
+  + {static} migrate(toDatabase : boolean) : Path
+  + {static} readStrict(file : Path, table : Table) : List<String[]>
+  + {static} merge(table, target, source) : List<String[]>
+  + {static} validateLinks(rows) : void
+ }
+ class StorageNotice
+}
+package dao {
+ class RowCodec {
+  + {static} parse(table : Table, line : String, number : int) : String[]
+  + {static} encode(value : Object) : String[]
+  + {static} line(row : String[]) : String
+  + {static} parseUser(line, lineNumber) : User
+  + {static} parseResource(line, lineNumber) : CampusResource
+  + {static} parseReserveRecord(line, lineNumber) : ReserveRecord
+ }
+}
+package view {
+ class MigrationMain {
+  + {static} main(args : String[]) : void
+ }
+}
+DbStore ..> ConfigUtil
+DbStore ..> Table
+DbStore ..> StorageNotice
+FileRecovery ..> Parser
+FileRecovery ..> Writer
+FileRecovery ..> StorageNotice
+StorageMigration ..> DbStore
+StorageMigration ..> RowCodec
+MigrationMain ..> StorageMigration
+RowCodec ..> Table
+note bottom of StorageMigration
+  迁移前关闭业务程序；先备份双方，再按主键合并。
+  同ID不同字段拒绝覆盖；缺失源文件不删除目标。
+  数据库多表事务；文件导出暂存后替换并尝试补偿。
+end note
+note bottom of DbStore
+  固定表名，PreparedStatement参数化，UTF-8。
+  连接/读取有超时；提交不确定时禁止继续写入。
+  普通跨DAO业务仍采用既有保存/补偿，不声称跨表原子。
+end note
+@enduml

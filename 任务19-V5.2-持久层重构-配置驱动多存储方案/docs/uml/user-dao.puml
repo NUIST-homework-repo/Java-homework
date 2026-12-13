@@ -1,0 +1,77 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+hide empty members
+title 任务十九：用户数据访问契约、单例与固定集合锁
+package dao {
+ interface UserDao {
+  + findAll() : List<User>
+  + findByUsername(key : String) : Optional<User>
+  + insert(item : User) : void
+  + update(item : User) : void
+  + delete(key : String) : void
+  + saveAll(updated : List<User>) : void
+ }
+ class FileUserDao <<singleton>> {
+  - {static} INSTANCE : FileUserDao
+  - {static} INITIALIZATION_ERROR : IOException
+  - items : List<User> {readOnly}
+  - FileUserDao()
+  + {static} getInstance() : FileUserDao
+  + findAll() : List<User>
+  + findByUsername(key : String) : Optional<User>
+  + insert(item : User) : void
+  + update(item : User) : void
+  + delete(key : String) : void
+  + saveAll(updated : List<User>) : void
+  - {static} readRecords() : List<User>
+  - {static} writeRecords(rows : List<User>) : void
+ }
+ class DBUserDao <<singleton>> {
+  - {static} INSTANCE : DBUserDao
+  - {static} INITIALIZATION_ERROR : IOException
+  - items : List<User> {readOnly}
+  - DBUserDao()
+  + {static} getInstance() : DBUserDao
+  + findAll() : List<User>
+  + findByUsername(key : String) : Optional<User>
+  + insert(item : User) : void
+  + update(item : User) : void
+  + delete(key : String) : void
+  + saveAll(updated : List<User>) : void
+  - {static} readRecords() : List<User>
+  - {static} writeRecords(rows : List<User>) : void
+ }
+ class RowCodec
+}
+package entity {
+ class User
+}
+package common.util {
+ class BusinessLock {
+  + {static} MONITOR : Object {readOnly}
+ }
+ class FileRecovery
+ class DbStore
+}
+FileUserDao ..|> UserDao
+DBUserDao ..|> UserDao
+FileUserDao *-- User
+DBUserDao *-- User
+FileUserDao ..> BusinessLock
+DBUserDao ..> BusinessLock
+FileUserDao ..> FileRecovery
+DBUserDao ..> DbStore
+FileUserDao ..> RowCodec
+DBUserDao ..> RowCodec
+note bottom of BusinessLock
+  锁顺序：业务锁→各DAO的items集合。
+  写入成功才更新固定集合内容。
+  集合引用不替换；查询返回独立实体副本。
+  每个实现持有0到多个实体内部副本（items）。
+end note
+@enduml

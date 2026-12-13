@@ -1,0 +1,77 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+hide empty members
+title 任务十九：资源数据访问契约、单例与固定集合锁
+package dao {
+ interface ResourceDao {
+  + findAll() : List<CampusResource>
+  + findById(key : String) : Optional<CampusResource>
+  + insert(item : CampusResource) : void
+  + update(item : CampusResource) : void
+  + delete(key : String) : void
+  + saveAll(updated : List<CampusResource>) : void
+ }
+ class FileResourceDao <<singleton>> {
+  - {static} INSTANCE : FileResourceDao
+  - {static} INITIALIZATION_ERROR : IOException
+  - items : List<CampusResource> {readOnly}
+  - FileResourceDao()
+  + {static} getInstance() : FileResourceDao
+  + findAll() : List<CampusResource>
+  + findById(key : String) : Optional<CampusResource>
+  + insert(item : CampusResource) : void
+  + update(item : CampusResource) : void
+  + delete(key : String) : void
+  + saveAll(updated : List<CampusResource>) : void
+  - {static} readRecords() : List<CampusResource>
+  - {static} writeRecords(rows : List<CampusResource>) : void
+ }
+ class DBResourceDao <<singleton>> {
+  - {static} INSTANCE : DBResourceDao
+  - {static} INITIALIZATION_ERROR : IOException
+  - items : List<CampusResource> {readOnly}
+  - DBResourceDao()
+  + {static} getInstance() : DBResourceDao
+  + findAll() : List<CampusResource>
+  + findById(key : String) : Optional<CampusResource>
+  + insert(item : CampusResource) : void
+  + update(item : CampusResource) : void
+  + delete(key : String) : void
+  + saveAll(updated : List<CampusResource>) : void
+  - {static} readRecords() : List<CampusResource>
+  - {static} writeRecords(rows : List<CampusResource>) : void
+ }
+ class RowCodec
+}
+package entity {
+ class CampusResource
+}
+package common.util {
+ class BusinessLock {
+  + {static} MONITOR : Object {readOnly}
+ }
+ class FileRecovery
+ class DbStore
+}
+FileResourceDao ..|> ResourceDao
+DBResourceDao ..|> ResourceDao
+FileResourceDao *-- CampusResource
+DBResourceDao *-- CampusResource
+FileResourceDao ..> BusinessLock
+DBResourceDao ..> BusinessLock
+FileResourceDao ..> FileRecovery
+DBResourceDao ..> DbStore
+FileResourceDao ..> RowCodec
+DBResourceDao ..> RowCodec
+note bottom of BusinessLock
+  锁顺序：业务锁→各DAO的items集合。
+  写入成功才更新固定集合内容。
+  集合引用不替换；查询返回独立实体副本。
+  每个实现持有0到多个实体内部副本（items）。
+end note
+@enduml

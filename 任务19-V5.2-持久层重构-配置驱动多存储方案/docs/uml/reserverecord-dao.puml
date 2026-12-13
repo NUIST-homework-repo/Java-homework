@@ -1,0 +1,77 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+hide empty members
+title 任务十九：预约数据访问契约、单例与固定集合锁
+package dao {
+ interface ReserveRecordDao {
+  + findAll() : List<ReserveRecord>
+  + findByRecordId(key : String) : Optional<ReserveRecord>
+  + insert(item : ReserveRecord) : void
+  + update(item : ReserveRecord) : void
+  + delete(key : String) : void
+  + saveAll(updated : List<ReserveRecord>) : void
+ }
+ class FileReserveRecordDao <<singleton>> {
+  - {static} INSTANCE : FileReserveRecordDao
+  - {static} INITIALIZATION_ERROR : IOException
+  - items : List<ReserveRecord> {readOnly}
+  - FileReserveRecordDao()
+  + {static} getInstance() : FileReserveRecordDao
+  + findAll() : List<ReserveRecord>
+  + findByRecordId(key : String) : Optional<ReserveRecord>
+  + insert(item : ReserveRecord) : void
+  + update(item : ReserveRecord) : void
+  + delete(key : String) : void
+  + saveAll(updated : List<ReserveRecord>) : void
+  - {static} readRecords() : List<ReserveRecord>
+  - {static} writeRecords(rows : List<ReserveRecord>) : void
+ }
+ class DBReserveRecordDao <<singleton>> {
+  - {static} INSTANCE : DBReserveRecordDao
+  - {static} INITIALIZATION_ERROR : IOException
+  - items : List<ReserveRecord> {readOnly}
+  - DBReserveRecordDao()
+  + {static} getInstance() : DBReserveRecordDao
+  + findAll() : List<ReserveRecord>
+  + findByRecordId(key : String) : Optional<ReserveRecord>
+  + insert(item : ReserveRecord) : void
+  + update(item : ReserveRecord) : void
+  + delete(key : String) : void
+  + saveAll(updated : List<ReserveRecord>) : void
+  - {static} readRecords() : List<ReserveRecord>
+  - {static} writeRecords(rows : List<ReserveRecord>) : void
+ }
+ class RowCodec
+}
+package entity {
+ class ReserveRecord
+}
+package common.util {
+ class BusinessLock {
+  + {static} MONITOR : Object {readOnly}
+ }
+ class FileRecovery
+ class DbStore
+}
+FileReserveRecordDao ..|> ReserveRecordDao
+DBReserveRecordDao ..|> ReserveRecordDao
+FileReserveRecordDao *-- ReserveRecord
+DBReserveRecordDao *-- ReserveRecord
+FileReserveRecordDao ..> BusinessLock
+DBReserveRecordDao ..> BusinessLock
+FileReserveRecordDao ..> FileRecovery
+DBReserveRecordDao ..> DbStore
+FileReserveRecordDao ..> RowCodec
+DBReserveRecordDao ..> RowCodec
+note bottom of BusinessLock
+  锁顺序：业务锁→各DAO的items集合。
+  写入成功才更新固定集合内容。
+  集合引用不替换；查询返回独立实体副本。
+  每个实现持有0到多个实体内部副本（items）。
+end note
+@enduml
