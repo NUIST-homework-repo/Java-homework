@@ -68,11 +68,12 @@ sh run.sh
 本轮复用电脑已有MySQL8.0.44二进制，为任务19建立独立实例；未改动其他项目数据库。仅监听127.0.0.1:33319，正式库campus_task19，隔离测试库campus_task19_test；本机覆盖文件已配置真实凭据。
 
 ~~~sh
-python3 tools/mysql-local.py status
-python3 tools/mysql-local.py start    # 已运行时不会重复启动
+# JDK 11+ 可直接单文件运行（也兼容 JDK 8 编译后通过 java -cp out/tools MysqlLocal status|start|stop 运行）
+java -Dfile.encoding=UTF-8 tools/MysqlLocal.java status
+java -Dfile.encoding=UTF-8 tools/MysqlLocal.java start    # 已运行时不会重复启动
 ~~~
 
-将application.properties中的 **storageType=file** 改为 **storageType=db**，重启程序即可；不需要修改Entity/Service或重新编译。正常结束后可用python3 tools/mysql-local.py stop停止本任务实例，工具先核对数据目录，避免停止其他实例。
+在 IDEA 中可直接运行 `tools/MysqlLocal.java` 或选择运行项 **任务19 - MySQL管理**（无参数启动后进入 `status` / `start` / `stop` 交互菜单）。将application.properties中的 **storageType=file** 改为 **storageType=db**，重启程序即可；不需要修改Entity/Service或重新编译。正常结束后可执行 `java -Dfile.encoding=UTF-8 tools/MysqlLocal.java stop`（或在交互菜单选 `3`）停止本任务实例，工具先核对数据目录，避免停止其他实例。
 
 其他电脑需自行准备MySQL数据库、授权账号与Connector/J，在本机覆盖文件填写db.driver、db.url、db.user、db.password；示例配置中的DEMO_CHANGE_ME仅为演示值。DAO会创建缺少的固定业务表，不负责创建数据库。切换介质不会自动同步两套存储之后产生的编辑；需要同步时执行下述离线迁移。
 

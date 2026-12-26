@@ -6,6 +6,14 @@
 
 在本任务目录执行 `sh run.sh`，或在本机 IDEA 选择 **任务20 - 控制台**。入口为 `com.campus.reservation.SystemMain`，工作目录为任务20。只启动一个进程。看到 V5.2 首页属于预期：输入 `1` 用原账号登录，查看资源和预约，输入小写 `back` 返回，首页输入 `0` 退出。
 
+管理本任务独立 MySQL 实例（端口 `33320`）可在 IDEA 选择 **任务20 - MySQL管理**（或直接运行 `tools/MysqlLocal.java`，无参数进入 `status` / `start` / `stop` 交互菜单），或在任务 20 目录执行：
+
+```sh
+java -Dfile.encoding=UTF-8 tools/MysqlLocal.java status
+java -Dfile.encoding=UTF-8 tools/MysqlLocal.java start
+java -Dfile.encoding=UTF-8 tools/MysqlLocal.java stop
+```
+
 ## 迁移与验收记录
 
 - 除本说明外，任务19版本管理下的 127 个项目文件逐字节相同，包括 68 个应用 Java 源文件、测试、脚本、配置示例和[原版 UML](docs/uml/README.md)。保留原编号与标题，不把历史记录当作本次验收。
