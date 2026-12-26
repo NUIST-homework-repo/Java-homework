@@ -8,7 +8,7 @@ A campus resource reservation system developed for a comprehensive software cons
 
 This page is available in Chinese and English. Task documentation and original course materials remain in Chinese.
 
-Current status: Tasks 01–19 contain source code. Task 18 is **user-accepted (December 13, 2026), with source committed as `c503571`**; this acceptance record is uncommitted. Task 19 now implements the user-approved MySQL/JDBC extension and passes functional self-tests; native VPP delivery and IDEA GUI startup verification remain outstanding; Task 20 remains unimplemented. Task 16 source is `a5583d5`, with acceptance records in `0de645f`. Task 17 is **user-accepted (December 1, 2026), with source committed as `6426578`**; its acceptance record is included in `c503571`. Mac IDEA startup and normal exit are verified for Tasks 17 and 18; Service / ServiceImpl naming and back navigation are retained. Historical VPP work for Tasks 10 and 13 remains outstanding.
+Current status: Tasks 01–20 contain source code. Task 19 is **user-accepted, with source committed as `820d923`**. The user **accepted the Task 20 console migration**. The report and video are deferred at the user’s request. Task 16 source is `a5583d5`, with acceptance records in `0de645f`. Task 17 is **user-accepted (December 1, 2026), with source committed as `6426578`**; its acceptance record is included in `c503571`. Mac IDEA startup and normal exit are verified for Tasks 17 and 18; Service / ServiceImpl naming and back navigation are retained. Historical VPP work for Tasks 10 and 13 remains outstanding.
 
 ## Service Naming Update — November 16, 2026
 
@@ -56,6 +56,8 @@ Java-homework/
 ├── …
 └── 任务20-V6.0-项目视图拓展/
     ├── README.md
+    ├── run.sh
+    ├── tests/
     └── src/
 ```
 
@@ -65,7 +67,7 @@ As requested by the user on November 10, 2026, later stages also inherit existin
 
 Under the user's updated requirements, Tasks 03–08 organize Java packages by responsibility under `src/com/campus/reservation/`. The entry point stays in the root package. Task 03 introduces `entity`, Task 04 adds `util`, Task 05 adds `exception`, Task 06 extends this structure with resource management, Task 07 adds `Result` to `entity`, and Task 08 continues with the same package structure. Compilation and execution continue to use the JDK and existing scripts, without Maven or frameworks. Tasks 1 and 2 retain their original structure. The source of these decisions is recorded in the [requirements review](docs/需求核对.md).
 
-Tasks 01–19 contain source code for their respective stages; Task 20 contains a placeholder. Task 10 introduced UI / Service / DAO and UML, Task 11 completed reservation state transitions, Task 12 added singleton services and DAOs with a DAO factory, and Task 13 introduced View → Controller → Service → DAO. The earlier correction added the required enums and common packages and ReserveRecordService name to both Tasks 13 and 14. Task 14 provides four live Stream reports within the corrected MVC structure. Task 15 adds an annotation/reflection logging aspect and administrator log queries. Existing business rules and file formats remain compatible, and each task runs independently. Task 16 adds general reflection utilities used by the logging aspect, without adding menus. Task 17 moves logging and reports to a thread pool and adds a shared business lock, entity copies and concurrency checks. Task 18 follows its detailed specification by locking each DAO collection itself, keeping collection references stable and checking cache preservation after failed writes.
+Task 20 retains the original Task 19 dual-storage console project. Task 10 introduced UI / Service / DAO and UML, Task 11 completed reservation state transitions, Task 12 added singleton services and DAOs with a DAO factory, and Task 13 introduced View → Controller → Service → DAO. The earlier correction added the required enums and common packages and ReserveRecordService name to both Tasks 13 and 14. Task 14 provides four live Stream reports within the corrected MVC structure. Task 15 adds an annotation/reflection logging aspect and administrator log queries. Existing business rules and file formats remain compatible, and each task runs independently. Task 16 adds general reflection utilities used by the logging aspect, without adding menus. Task 17 moves logging and reports to a thread pool and adds a shared business lock, entity copies and concurrency checks. Task 18 follows its detailed specification by locking each DAO collection itself, keeping collection references stable and checking cache preservation after failed writes.
 
 Tasks 03–14 provide OpenIDEA run configurations that work from the repository root or their respective task directories. Task 14 historically inherited 2 accounts, 4 resources and 1 reservation from Task 13. Those formal files are absent in this workspace on November 16, 2026, leaving no business data to migrate to Task 15; see the task READMEs. Task 15 provides independent run.sh / run.ps1 scripts. Its initial feature-development round did not verify IDEA; the later Mac setup and actual IDEA launch are now verified as recorded on this page.
 
@@ -75,7 +77,7 @@ Configuration fix recorded on November 10, 2026: IDEA previously loaded only an 
 
 ## Task Index
 
-Tasks 01–12 passed their original stage acceptance and were committed. Task 11's source commit is `05d8375`, with comment updates in `cfc1185`; Task 12's source commit is `4aa55d6`. Task 13's original source is `028a216`, with README updates in `ba1a743`. On November 11, 2026, the user accepted the original Task 13, then requested package corrections in Tasks 13 and 14. Those corrections were included in commit `8f07a0c`; a commit alone does not establish user acceptance. The November 13 navigation work covered Tasks 01–14, passed self-tests and awaited renewed user acceptance at the time; it is now included in later baselines. On November 16, 2026, the user explicitly accepted Task 14 (`402085d`). Task 15 was subsequently committed as `b247a21` and explicitly accepted. Task 16 source is committed as `a5583d5`, and the user explicitly accepted it on November 16, 2026. Acceptance records are committed as `0de645f`. Task 17 source is committed as `6426578`, and the user explicitly accepted it on December 1, 2026. Task 18 source is committed as `c503571`, and the user explicitly accepted it on December 13, 2026. Task 19 functional self-tests pass, but native VPP delivery and IDEA GUI startup verification remain outstanding; Task 20 remains unimplemented.
+Tasks 01–12 passed their original stage acceptance and were committed. Task 11's source commit is `05d8375`, with comment updates in `cfc1185`; Task 12's source commit is `4aa55d6`. Task 13's original source is `028a216`, with README updates in `ba1a743`. On November 11, 2026, the user accepted the original Task 13, then requested package corrections in Tasks 13 and 14. Those corrections were included in commit `8f07a0c`; a commit alone does not establish user acceptance. The November 13 navigation work covered Tasks 01–14, passed self-tests and awaited renewed user acceptance at the time; it is now included in later baselines. On November 16, 2026, the user explicitly accepted Task 14 (`402085d`). Task 15 was subsequently committed as `b247a21` and explicitly accepted. Task 16 source is committed as `a5583d5`, and the user explicitly accepted it on November 16, 2026. Acceptance records are committed as `0de645f`. Task 17 source is committed as `6426578`, and the user explicitly accepted it on December 1, 2026. Task 18 source is committed as `c503571`, and the user explicitly accepted it on December 13, 2026. Task 19 is user-accepted (`820d923`), with native VPP and IDEA GUI verification outstanding. The user accepted the Task 20 console migration.
 
 | Task | Version | Project |
 | --- | --- | --- |
@@ -138,7 +140,7 @@ All 136 new collection-monitor checks, 20-user concurrency tests, queue saturati
 
 Task 17’s 1 account, 1 resource, 0 reservations and 2 logs were backed up and verified across two isolated JVM runs before migration. The formal target files match the source byte for byte, and the source is unchanged. Logs generated by migration tests were not copied into formal data. Runtime data, backups and local IDE settings remain ignored by Git.
 
-Run `sh run.sh` or `python3 tests/run-tests.py` inside Task 18. Press Enter to refresh reports submitted through administrator options 9–12; options 13/14 query logs. Back navigation and Service / ServiceImpl naming are retained. See the [Task 18 README](任务18-V5.1-适配器、装饰器模式业务无侵入拓展/README.md) for requirement mapping, test evidence, migration and acceptance steps. Status: **user-accepted (December 13, 2026), with source committed as `c503571`**. This acceptance record is uncommitted. The above preserves Task 18’s original test evidence; Java tests were not rerun during acceptance registration. Task 19 subsequently ran isolated baseline comparisons and now implements the user-approved dual-storage extension.
+Run `sh run.sh` or `python3 tests/run-tests.py` inside Task 18. Press Enter to refresh reports submitted through administrator options 9–12; options 13/14 query logs. Back navigation and Service / ServiceImpl naming are retained. See the [Task 18 README](任务18-V5.1-适配器、装饰器模式业务无侵入拓展/README.md) for requirement mapping, test evidence, migration and acceptance steps. Status: **user-accepted (December 13, 2026), with source committed as `c503571`**. The acceptance record is included in `820d923`. The above preserves Task 18’s original test evidence; Java tests were not rerun during acceptance registration. Task 19 subsequently ran isolated baseline comparisons and now implements the user-approved dual-storage extension.
 
 ## Task 19 Dual Storage and Remaining Deliverables — December 13, 2026
 
@@ -146,9 +148,13 @@ The user approved the MySQL/JDBC bonus scope. Built incrementally on accepted Ta
 
 File and real MySQL8.0.44 suites pass on JDK17.0.18 with --release 8: 65 concurrency checks and 41 reloaded reservations in each mode, 136 collection-monitor checks, 200 baseline checks across 15 paired sessions, 274 navigation checks across 47 sessions, and 98 configuration/recovery/migration checks. JDK8 runtime and Windows execution were not tested. The original 1 account, 1 resource, 0 reservations and 2 log entries were backed up and migrated to independent Task 19 files; business records were also imported into the dedicated database. Isolated login/query/restart and idempotence checks pass; Task 18 source and business data remain unchanged.
 
-The dedicated local MySQL instance and IDEA configuration “任务19 - V5.2” are configured. Command-line startup is verified; IDEA GUI startup still requires user verification. Five PlantUML/SVG/PNG diagrams are rendered and inspected, but **native VPP creation and reopening in the specified VP16.2 environment remain incomplete** because that environment is unavailable on this Mac. Overall status remains **in development: functional tests passed, required delivery materials outstanding**, not fully complete or user-accepted.
+The dedicated local MySQL instance and IDEA configuration “任务19 - V5.2” are configured. Command-line startup is verified; IDEA GUI startup still requires user verification. Five PlantUML/SVG/PNG diagrams are rendered and inspected, but **native VPP creation and reopening in the specified VP16.2 environment remain incomplete** because that environment is unavailable on this Mac. The user accepted Task 19; these historical gaps remain documented.
 
-See the [Task 19 README](任务19-V5.2-持久层重构-配置驱动多存储方案/README.md) and [UML index](任务19-V5.2-持久层重构-配置驱动多存储方案/docs/uml/README.md) for commands, evidence, data boundaries and acceptance steps. No staging, commit, push or Task 20 work was performed.
+See the [Task 19 README](任务19-V5.2-持久层重构-配置驱动多存储方案/README.md) and [UML index](任务19-V5.2-持久层重构-配置驱动多存储方案/docs/uml/README.md) for commands, evidence, data boundaries and acceptance steps.
+
+## Task 20 Console Migration
+
+Run `sh run.sh` in Task 20 or select “任务20 - 控制台” in the local IDEA project. All 127 project files other than the stage README match Task 19. The V5.2 banner and independent Task 20 data are retained. No features were added; final materials are deferred. See [migration and verification notes](任务20-V6.0-项目视图拓展/README.md).
 
 ## Global Navigation (November 13, 2026)
 
@@ -160,7 +166,7 @@ Under JDK `1.8.0_341`, the 14 independent projects passed 449 console sessions a
 python .\tests\verify-back.py --jdk D:/jdk8
 ```
 
-Add `--tasks 14` to test one stage. Tests use isolated demo data without reading or overwriting real accounts. Python is only a test tool; applications still use the JDK and existing scripts. That navigation round did not implement Tasks 15–20 early. Tasks 15–19 now inherit the rule; Task 20 remains unimplemented.
+Add `--tasks 14` to test one stage. Tests use isolated demo data without reading or overwriting real accounts. Python is only a test tool; applications still use the JDK and existing scripts. That navigation round did not implement Tasks 15–20 early. Tasks 15–20 now inherit the console navigation rule.
 
 ## UML Architecture Diagrams
 
@@ -186,7 +192,7 @@ Task 13's MVC diagram follows **View → Controller → Service → DAO**. The P
 - The console version is the required baseline. Additional user interfaces in Task 20 are optional for bonus points and must not modify core business code.
 - Tasks 10 and 13 deliver UML class diagrams for the three-layer and MVC architectures, respectively. Task 13 includes PlantUML, SVG / PNG, and a native VPP reopened and checked with Visual Paradigm 16.2, while preserving Task 10's diagrams. Final delivery includes source code, a project report, and a recorded demonstration.
 - Runtime user, resource, reservation, and log files are ignored by Git. Demo data intended for version control belongs in each task's `samples/` directory, with loading instructions.
-- Tasks 01–14 were independently compiled and run with JDK `1.8.0_341`. The corrected Tasks 13 and 14 passed package checks, business regression, state machine, console, 14 paired baseline sessions each, and existing-data compatibility checks. Task 14 also passed all four report regressions. See each task README for historical navigation acceptance; Task 14 is now explicitly accepted, while IDE GUI buttons still await verification. Tasks 15–19 have passed compilation with --release 8 and self-tests on JDK 17.0.18 (not JDK 8 runtime verification); Task 20 is not yet implemented or tested.
+- Tasks 01–14 were independently compiled and run with JDK `1.8.0_341`. The corrected Tasks 13 and 14 passed package checks, business regression, state machine, console, 14 paired baseline sessions each, and existing-data compatibility checks. Task 14 also passed all four report regressions. See each task README for historical navigation acceptance; Task 14 is now explicitly accepted, while IDE GUI buttons still await verification. Tasks 15–20 have passed compilation with --release 8 and self-tests on JDK 17.0.18 (not JDK 8 runtime verification).
 
 ## Grading
 

@@ -1,0 +1,96 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+hide empty members
+title 任务十九：配置、工厂与双存储
+package "view / controller / service（既有MVC）" {
+ class MainView {
+  + {static} showStorageNotices() : void
+ }
+ class UserServiceImpl
+ class ResourceServiceImpl
+ class ReserveRecordServiceImpl
+}
+package "dao" {
+ class DaoFactory <<simple factory>> {
+  - {static} PROVIDER : StorageProvider
+  - DaoFactory()
+  - {static} select() : StorageProvider
+  + {static} storageType() : String
+  + {static} getUserDao() : UserDao
+  + {static} getResourceDao() : ResourceDao
+  + {static} getReserveRecordDao() : ReserveRecordDao
+  + {static} getOperationLogDao() : OperationLogDao
+ }
+ interface StorageProvider {
+  + storageType() : String
+  + users() : UserDao
+  + resources() : ResourceDao
+  + reservations() : ReserveRecordDao
+ }
+ class "DaoFactory.FileProvider" as FileProvider
+ class "DaoFactory.DatabaseProvider" as DatabaseProvider
+ interface UserDao
+ interface ResourceDao
+ interface ReserveRecordDao
+ class FileUserDao
+ class FileResourceDao
+ class FileReserveRecordDao
+ class DBUserDao
+ class DBResourceDao
+ class DBReserveRecordDao
+ class OperationLogDao <<file singleton>>
+}
+package "common.util" {
+ class ConfigUtil {
+  - {static} CONFIG : Properties
+  - ConfigUtil()
+  + {static} storageType() : String
+  + {static} get(key : String, fallback : String) : String
+ }
+ class StorageNotice {
+  - {static} MESSAGES : List<String>
+  + {static} add(message : String) : void
+  + {static} drain() : List<String>
+ }
+}
+UserServiceImpl --> UserDao
+ResourceServiceImpl --> ResourceDao
+ReserveRecordServiceImpl --> ResourceDao
+ReserveRecordServiceImpl --> ReserveRecordDao
+UserServiceImpl ..> DaoFactory
+ResourceServiceImpl ..> DaoFactory
+ReserveRecordServiceImpl ..> DaoFactory
+DaoFactory --> StorageProvider
+DaoFactory ..> ConfigUtil
+FileProvider ..|> StorageProvider
+DatabaseProvider ..|> StorageProvider
+FileProvider ..> FileUserDao
+FileProvider ..> FileResourceDao
+FileProvider ..> FileReserveRecordDao
+DatabaseProvider ..> DBUserDao
+DatabaseProvider ..> DBResourceDao
+DatabaseProvider ..> DBReserveRecordDao
+FileUserDao ..|> UserDao
+DBUserDao ..|> UserDao
+FileResourceDao ..|> ResourceDao
+DBResourceDao ..|> ResourceDao
+FileReserveRecordDao ..|> ReserveRecordDao
+DBReserveRecordDao ..|> ReserveRecordDao
+DaoFactory ..> OperationLogDao
+MainView ..> StorageNotice
+ConfigUtil ..> StorageNotice
+note bottom of DaoFactory
+  启动按配置选择；缺失/非法值回退file。
+  DB连接失败不静默写入另一套文件数据。
+  JDK ServiceLoader提供扩展点。
+end note
+note bottom of OperationLogDao
+  审计日志独立保留原异步文件方案。
+  Service与Entity字节级不变。
+end note
+@enduml
