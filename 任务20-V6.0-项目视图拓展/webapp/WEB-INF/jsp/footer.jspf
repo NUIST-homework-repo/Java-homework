@@ -1,0 +1,7 @@
+<%@ page pageEncoding="UTF-8" %>
+    <div class="footer">
+        校园资源预约系统 · Servlet + JSP 视图拓展（核心业务未修改，底层通过 ID 精确操作）
+    </div>
+</div>
+</body>
+</html>

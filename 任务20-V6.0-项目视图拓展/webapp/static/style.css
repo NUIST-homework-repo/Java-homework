@@ -1,0 +1,265 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #222222;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 20px 32px;
+}
+
+.topbar {
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+
+.topbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.site-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.meta {
+    color: #555555;
+    font-size: 13px;
+}
+
+.nav {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+
+.nav a {
+    color: #1a4f8b;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+}
+
+.nav a.active {
+    color: #222222;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.auth-box {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 20px;
+    border: 1px solid #cccccc;
+}
+
+.auth-box h2 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.section {
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border: 1px solid #d9d9d9;
+}
+
+.section h2,
+.section h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+}
+
+.msg {
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cccccc;
+    background: #f7f7f7;
+}
+
+.msg-error {
+    border-color: #c98a8a;
+    background: #fdf4f4;
+    color: #8a1f1f;
+}
+
+.msg-ok {
+    border-color: #9ab99a;
+    background: #f4faf4;
+    color: #215721;
+}
+
+.msg-note {
+    border-color: #d6c58b;
+    background: #fffcf0;
+    color: #6b5200;
+}
+
+.form-row {
+    margin-bottom: 10px;
+}
+
+.form-row label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.inline-form label {
+    font-size: 13px;
+    color: #444444;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="datetime-local"],
+select {
+    padding: 5px 8px;
+    border: 1px solid #bbbbbb;
+    background: #ffffff;
+    color: #222222;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.auth-box input[type="text"],
+.auth-box input[type="password"],
+.form-stack input[type="text"],
+.form-stack input[type="datetime-local"],
+.form-stack select {
+    width: 100%;
+    max-width: 420px;
+}
+
+button,
+.btn {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid #888888;
+    background: #f2f2f2;
+    color: #222222;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover,
+.btn:hover {
+    background: #e4e4e4;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #1a4f8b;
+    padding: 0;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.btn-danger {
+    border-color: #b56c6c;
+    color: #8a1f1f;
+    background: #fbf3f3;
+}
+
+.btn-danger:hover {
+    background: #f5e2e2;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+}
+
+th,
+td {
+    border: 1px solid #cccccc;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+    font-size: 13px;
+}
+
+th {
+    background: #f3f3f3;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cell-wrap {
+    word-break: break-word;
+    max-width: 260px;
+}
+
+.cell-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #666666;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.actions form {
+    display: inline;
+    margin-right: 4px;
+}
+
+.empty {
+    color: #666666;
+    margin: 8px 0 0;
+}
+
+.footer {
+    margin-top: 24px;
+    padding-top: 10px;
+    border-top: 1px solid #dddddd;
+    color: #666666;
+    font-size: 12px;
+}
+
+.audit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+}
+
+.audit-inline input[type="text"] {
+    width: 120px;
+    padding: 3px 6px;
+    font-size: 12px;
+}

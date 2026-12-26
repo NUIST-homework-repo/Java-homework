@@ -1,0 +1,74 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ page import="java.util.List" %>
+<%@ page import="com.campus.reservation.entity.User" %>
+<%@ page import="com.campus.reservation.view.web.WebSupport" %>
+<%
+    String ctxPath = request.getContextPath();
+    User navUser = (User) request.getAttribute("currentUser");
+    String storageType = (String) request.getAttribute("storageType");
+    if (storageType == null) {
+        storageType = "file";
+    }
+    String activeNav = (String) request.getAttribute("activeNav");
+    if (activeNav == null) {
+        activeNav = "";
+    }
+    String pageTitle = (String) request.getAttribute("pageTitle");
+    if (pageTitle == null) {
+        pageTitle = "校园资源预约系统";
+    }
+    String successMsg = (String) request.getAttribute("successMsg");
+    String errorMsg = (String) request.getAttribute("errorMsg");
+    Object noticesObj = request.getAttribute("storageNotices");
+%>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= WebSupport.html(pageTitle) %> - 校园资源预约系统</title>
+    <link rel="stylesheet" href="<%= ctxPath %>/static/style.css">
+</head>
+<body>
+<div class="page">
+    <div class="topbar">
+        <div class="topbar-row">
+            <h1 class="site-title">校园资源预约系统（Web 视图）</h1>
+            <div class="meta">
+                存储模式：<%= "db".equals(storageType) ? "MySQL (db)" : "文件 (file)" %>
+                <% if (navUser != null) { %>
+                ｜ 当前用户：<%= WebSupport.html(navUser.getUsername()) %>（<%= "admin".equals(navUser.getRole()) ? "管理员" : "学生" %>）
+                ｜ <form method="post" action="<%= ctxPath %>/logout" style="display:inline;"><button type="submit" class="btn-link">退出登录</button></form>
+                <% } %>
+            </div>
+        </div>
+        <% if (navUser != null) { %>
+        <div class="nav">
+            <% if ("admin".equals(navUser.getRole())) { %>
+                <a class="<%= "admin_resources".equals(activeNav) ? "active" : "" %>" href="<%= ctxPath %>/admin/resources">资源管理</a>
+                <a class="<%= "admin_reservations".equals(activeNav) ? "active" : "" %>" href="<%= ctxPath %>/admin/reservations">全部预约</a>
+                <a class="<%= "admin_pending".equals(activeNav) ? "active" : "" %>" href="<%= ctxPath %>/admin/reservations?tab=pending">待审核预约</a>
+                <a class="<%= "admin_statistics".equals(activeNav) ? "active" : "" %>" href="<%= ctxPath %>/admin/statistics">统计报表</a>
+                <a class="<%= "admin_logs".equals(activeNav) ? "active" : "" %>" href="<%= ctxPath %>/admin/logs">操作日志</a>
+            <% } else { %>
+                <a class="<%= "student_resources".equals(activeNav) ? "active" : "" %>" href="<%= ctxPath %>/student/resources">可预约资源</a>
+                <a class="<%= "student_reserve".equals(activeNav) ? "active" : "" %>" href="<%= ctxPath %>/student/reserve">提交预约</a>
+                <a class="<%= "student_reservations".equals(activeNav) ? "active" : "" %>" href="<%= ctxPath %>/student/reservations">我的预约</a>
+            <% } %>
+        </div>
+        <% } %>
+    </div>
+
+    <% if (noticesObj instanceof List<?>) {
+        for (Object notice : (List<?>) noticesObj) {
+            if (notice != null) { %>
+                <div class="msg msg-note">存储提示：<%= WebSupport.html(notice) %></div>
+    <%      }
+        }
+    } %>
+    <% if (successMsg != null && !successMsg.isEmpty()) { %>
+        <div class="msg msg-ok"><%= WebSupport.html(successMsg) %></div>
+    <% } %>
+    <% if (errorMsg != null && !errorMsg.isEmpty()) { %>
+        <div class="msg msg-error"><%= WebSupport.html(errorMsg) %></div>
+    <% } %>
