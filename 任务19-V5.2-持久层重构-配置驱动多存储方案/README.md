@@ -1,6 +1,10 @@
 # 任务19 V5.2 持久层重构：配置驱动多存储方案
 
-状态：**用户验收通过，源码已提交（`820d923`）**。用户明确“任务19验收了，现在做任务20”。原生 VPP 缺口和 IDEA 启动未核验记录保留，本次仅登记验收。
+状态：**用户验收通过，源码已提交（`820d923`）**。用户明确“任务19验收了，现在做任务20”。原生 VPP 缺口和 IDEA 启动未核验记录保留，原验收记录不变。
+
+**服务分包：自测通过，用户验收通过。** 按用户要求，仅任务 19、20 将四个接口保留在 [service](src/com/campus/reservation/service/)，四个实现类和包内共享校验类 `BusinessRules` 移入 [service/Impl](src/com/campus/reservation/service/Impl/)。相对 `57c1579`，应用源码仅调整路径、包声明和导入。新日志使用新类路径，历史日志不改写。
+
+隔离复测（macOS、Zulu JDK 17.0.18、文件模式）：`sh run.sh` 输入 `0` 正常退出；`python3 tests/verify-storage.py` 通过 40 项；`python3 tests/run-tests.py --baseline` 通过，含日志 97 项、返回导航 274 项及与任务 18 的 15 组控制台对照（MVC 专项共 200 项）。正式数据文件校验值未变。本次未复测 MySQL 或 IDEA 启动。
 
 ## 1. 需求、基线与变化原因
 
@@ -8,7 +12,7 @@
 
 任务18的具体文件DAO与存储介质耦合，不能只改配置切换数据库。本次在其代码上增量抽取DAO契约，将原逻辑移至File实现，添加DB实现、配置与工厂，不重写业务：
 
-- **7个Entity文件、9个Service文件与任务18逐字节一致**；保留Service / ServiceImpl命名、MVC、预约状态机、权限、back、异步日志/统计及退出收尾。
+- 原验收时，7个Entity文件、9个Service文件与任务18逐字节一致；保留Service / ServiceImpl命名、MVC、预约状态机、权限、back、异步日志/统计及退出收尾。
 - 三个业务DAO接口为UserDao、ResourceDao、ReserveRecordDao；各有File和DB两个单例实现。查询返回实体副本，集合引用固定，锁顺序仍为业务锁→集合锁，持久化成功后才发布新集合内容。
 - DaoFactory在每个JVM启动时选择整套提供者；内置file/db，保留JDK ServiceLoader扩展点。Service仅依赖接口，不按数据库分支改写业务。
 - ConfigUtil读取UTF-8配置，允许本机覆盖。配置缺失、损坏或storageType非法时回退file；**已选择db后的驱动、连接或SQL失败不会悄悄切换为另一套文件账号**。
@@ -24,7 +28,7 @@
 | 原文件行为兼容（必做） | FileUserDao、FileResourceDao、FileReserveRecordDao、RowCodec | 全套文件回归、重启、任务18对照通过 |
 | 配置驱动工厂与降级（必做） | application.properties、ConfigUtil、DaoFactory、StorageProvider | 缺失/非法/损坏配置与无混存专项通过 |
 | 文件容错、数据保护（必做） | FileRecovery、文件DAO | 部分坏行恢复、备份、冲突拒绝、管理员损坏保护、非法UTF-8原件保留通过 |
-| Entity与Service不变（必做） | entity/、service/ | 16个源码文件逐字节一致，MVC及原业务回归通过 |
+| Entity与Service不变（必做） | entity/、service/ | 原验收时 16 个文件逐字节一致；分包后仅按预期路径、包名和导入调整对照，业务代码一致 |
 | JDBC MySQL与双存储切换（用户已选加分） | DB*Dao、DbStore、sql/schema.sql | MySQL8.0.44真实数据库、重启与故障注入通过 |
 | 双向迁移（用户数据保护约定） | StorageMigration、view/MigrationMain | 幂等、冲突、目标新增保留、关联校验及多表回滚通过 |
 | DAO/工厂/配置UML（加分要求） | docs/uml/下5组图源、SVG、PNG | 已渲染并核对；**原生VPP及指定VP16.2重开验证未完成** |
@@ -34,7 +38,7 @@
 
 ## 3. 目录与独立数据
 
-- src/：原生Java源码，无Spring、Maven或Gradle；当前阶段MVC与分包边界不变。
+- src/：原生Java源码，无Spring、Maven或Gradle；保留 MVC，服务接口与实现分包。
 - application.properties：可提交的演示配置，默认file。
 - application-local.properties：Git忽略的本机覆盖；真实凭据不在样例、源码或本README中。
 - lib/：MySQL Connector/J运行驱动；本机已配置8.0.33，JAR不纳入Git，说明见[lib/README.md](lib/README.md)。file模式不需要该依赖。

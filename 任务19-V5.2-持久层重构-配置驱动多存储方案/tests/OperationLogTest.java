@@ -5,7 +5,8 @@ import com.campus.reservation.controller.*;
 import com.campus.reservation.dao.*;
 import com.campus.reservation.entity.*;
 import com.campus.reservation.enums.ReserveStatus;
-import com.campus.reservation.service.*;
+import com.campus.reservation.service.Impl.OperationLogServiceImpl;
+import com.campus.reservation.service.Impl.UserServiceImpl;
 import java.lang.annotation.*;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
@@ -56,7 +57,9 @@ public class OperationLogTest {
         check(admin != null, "登录成功");
         OperationLogRecord first = last();
         check("admin".equals(first.getUsername()), "登录账号");
-        check(first.getMethodFullName().endsWith("UserServiceImpl.loginUser"), "实现类全限定方法");
+        // 新日志记录实现类所在的完整包名，历史日志无需重写。
+        check("com.campus.reservation.service.Impl.UserServiceImpl.loginUser".equals(first.getMethodFullName()),
+                "实现类全限定方法");
         check("用户登录".equals(first.getOperationDesc()) && !first.getParams().contains("123456"), "描述和参数脱敏");
         check(first.getResultInfo().contains("success=true") && !first.getResultInfo().contains("123456"), "结果信息脱敏");
         check(first.getExceptionMsg().isEmpty(), "成功无异常");

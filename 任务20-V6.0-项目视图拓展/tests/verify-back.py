@@ -1,4 +1,4 @@
-"""继承原导航用例并在任务19独立运行；新增日志字段和筛选取消由 verify-logs.py 验证。"""
+"""继承原导航用例并在任务20独立运行；新增日志字段和筛选取消由 verify-logs.py 验证。"""
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import argparse
@@ -163,10 +163,10 @@ def verify(number, jdk):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jdk", type=Path, required=True)
-    parser.add_argument("--tasks", type=int, nargs="+", default=[19])
+    parser.add_argument("--tasks", type=int, nargs="+", default=[20])
     args = parser.parse_args()
-    if args.tasks != [19]:
-        parser.error("本脚本仅测试任务 19")
+    if args.tasks != [20]:
+        parser.error("本脚本仅测试任务 20")
     # 并行的是互不共享数据的 Java 进程；每个任务仍独立编译运行。
     with ThreadPoolExecutor(max_workers=2) as pool:
         pending = [pool.submit(verify, n, args.jdk.resolve()) for n in args.tasks]

@@ -6,7 +6,7 @@ import com.campus.reservation.entity.ReserveRecord;
 import com.campus.reservation.enums.ReserveStatus;
 import com.campus.reservation.common.Result;
 import com.campus.reservation.entity.User;
-import com.campus.reservation.service.ReserveRecordServiceImpl;
+import com.campus.reservation.service.Impl.ReserveRecordServiceImpl;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;

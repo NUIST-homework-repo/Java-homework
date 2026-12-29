@@ -1,4 +1,4 @@
-"""核对任务17→18的源码增量边界与原业务控制台等价性；此项需要仓库内基线。"""
+"""核对任务19→20的源码增量边界与原业务控制台等价性；此项需要仓库内基线。"""
 from pathlib import Path
 import re
 import shutil
@@ -7,7 +7,7 @@ import sys
 import uuid
 
 task = Path(__file__).resolve().parent.parent
-baseline = task.parent / '任务18-V5.1-适配器、装饰器模式业务无侵入拓展'
+baseline = task.parent / '任务19-V5.2-持久层重构-配置驱动多存储方案'
 classes = Path(sys.argv[1]).resolve()
 java = Path(sys.argv[2]).resolve()
 root = task / 'data' / ('baseline-verification-' + uuid.uuid4().hex)
@@ -27,13 +27,18 @@ def check(condition, name):
 # 非当前任务独立运行的前置依赖；只有本项差异比较需要保存的上一阶段源码。
 if not (baseline / 'src').is_dir():
     raise SystemExit('基线源码缺失：仅此差异比较未执行；独立业务测试不依赖上一任务。')
-allowed = {'view/MainView.java', 'view/ConsoleView.java', 'SystemMain.java', 'dao/DaoFactory.java', 'dao/UserDao.java', 'dao/ResourceDao.java', 'dao/ReserveRecordDao.java'}
-for path in (baseline / package).rglob('*.java'):
-    relative = path.relative_to(baseline / package).as_posix()
-    target = task / package / relative
-    check(target.is_file(), relative + ' inherited')
-    if relative not in allowed:
-        check(path.read_bytes() == target.read_bytes(), relative + ' unchanged')
+
+
+# 两个阶段同步分包，控制台和服务源码都应逐字节相同，包括目录结构。
+def source_paths(project):
+    """列出相对路径，既检查遗漏，也检查旧包是否残留重复实现。"""
+    return {p.relative_to(project / package) for p in (project / package).rglob('*.java')}
+
+
+check(source_paths(task) == source_paths(baseline), 'source layout')
+for relative in source_paths(baseline):
+    check((baseline / package / relative).read_bytes() == (task / package / relative).read_bytes(),
+          str(relative) + ' unchanged')
 
 for path in (task / package).rglob('*.java'):
     text = path.read_text(encoding='utf-8-sig')
@@ -73,8 +78,7 @@ cases = [
 
 
 def normalize(text):
-    """仅忽略版本、动态 UUID 和运行时生成的时间，不掩盖提示或状态差异。"""
-    text = text.replace('V5.1', 'VERSION').replace('V5.2', 'VERSION')
+    """仅忽略动态 UUID 和运行时生成的时间，不掩盖提示或状态差异。"""
     text = re.sub(r'\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b', 'UUID', text)
     return re.sub(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?', 'TIME', text)
 

@@ -1,6 +1,10 @@
 # 任务20 · 校园资源预约系统
 
-状态：**Web 视图拓展（Servlet + JSP）用户验收通过**。原控制台迁移已通过用户验收，本次按用户要求新增方案 B（标准 Servlet + JSP）简朴网页视图，覆盖现有控制台全部功能，且**核心 `src/` 68 个文件零改动**。实践报告、录屏等结题材料仍暂缓。
+状态：**Web 视图拓展（Servlet + JSP）用户验收通过**。原控制台迁移已通过用户验收，原 Web 迭代按用户要求新增方案 B（标准 Servlet + JSP）简朴网页视图，覆盖现有控制台全部功能，且**核心 `src/` 68 个文件零改动**。实践报告、录屏等结题材料仍暂缓。
+
+**服务分包：自测通过，用户验收通过。** 按用户要求，仅任务 19、20 将四个接口保留在 [service](src/com/campus/reservation/service/)，四个实现类和包内共享校验类 `BusinessRules` 移入 [service/Impl](src/com/campus/reservation/service/Impl/)。相对 `57c1579`，应用源码仅调整路径、包声明和导入。新日志使用新类路径，历史日志不改写。
+
+隔离复测（macOS、Zulu JDK 17.0.18、文件模式）：`sh run.sh` 输入 `0` 正常退出；`python3 tests/verify-storage.py` 通过 40 项；`python3 tests/run-tests.py --baseline` 通过，含日志 97 项、返回导航 274 项及与任务 19 的 15 组控制台对照（MVC 专项共 168 项），两任务 `src/` 的 68 个文件逐字节相同。通过 `sh run-web.sh` 在独立工作目录启动 Tomcat 9，学生和管理员登录、资源列表、管理端预约与日志页、新日志类路径检查通过。正式数据文件校验值未变。本次未复测 MySQL 或 IDEA 启动。
 
 ## 编译与运行
 
@@ -47,8 +51,8 @@ java -Dfile.encoding=UTF-8 tools/MysqlLocal.java stop
 
 ## 迁移与验收记录
 
-- 除本说明外，任务19版本管理下的 127 个项目文件逐字节相同，包括 68 个应用 Java 源文件、测试、脚本、配置示例和[原版 UML](docs/uml/README.md)。保留原编号与标题，不把历史记录当作本次验收。
+- 控制台初次迁移时，除本说明外，任务19版本管理下的 127 个项目文件逐字节相同，包括 68 个应用 Java 源文件、测试、脚本、配置示例和[原版 UML](docs/uml/README.md)。保留原编号与标题，不把历史记录当作本次验收。
 - 默认文件模式。任务19的 1 个账号、1 个资源、0 条预约、2 条日志已包含在本目录中，无冲突、无重复导入或未迁移项。保留任务20此后的新增记录，现有 `user.txt`、`resource.txt`、`reserve.txt`、`operation_log.txt` 分别为 2、2、1、15 条。复核前备份在 Git 忽略的 `data/console-migration/source/` 和 `target/`，原迁移备份保留在 `data/migration/`。
 - 本机独立 MySQL 实例及 `application-local.properties` 不变，正式库为 `campus_task20`（端口 33320），与文件模式不自动同步。本轮未重跑数据库专项。原样复制的数据库测试脚本限定任务19测试库，不要为运行这些测试而连接任务19的数据库。
-- macOS、Zulu JDK 17.0.18。执行 `sh run.sh` 并输入 `0` 正常退出。`python3 tests/run-tests.py` 通过，含状态机 108 项、并发 65 项、集合锁 136 项、返回导航 274 项。测试脚本保留原任务编号，实际在本目录独立编译运行。`python3 tests/verify-storage.py` 通过 40 项。
+- macOS、Zulu JDK 17.0.18。执行 `sh run.sh` 并输入 `0` 正常退出。`python3 tests/run-tests.py` 通过，含状态机 108 项、并发 65 项、集合锁 136 项、返回导航 274 项。当时的测试脚本保留原任务编号，实际在本目录独立编译运行。`python3 tests/verify-storage.py` 通过 40 项。
 - 当前文件数据的隔离副本连续两次运行 `TestLauncher MigrationLogTest`，登录、查询、预约关联、统计和重启通过，副本日志 15→17→19，正式文件未改。记录在 `data/console-migration/`。本轮未在 JDK 8 运行时、Windows 或 IDEA 图形界面复测。

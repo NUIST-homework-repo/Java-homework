@@ -13,7 +13,7 @@ import com.campus.reservation.entity.ResourceStatDTO;
 import com.campus.reservation.entity.UserStatDTO;
 import com.campus.reservation.entity.StatusStatDTO;
 import com.campus.reservation.service.ReserveRecordService;
-import com.campus.reservation.service.ReserveRecordServiceImpl;
+import com.campus.reservation.service.Impl.ReserveRecordServiceImpl;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;

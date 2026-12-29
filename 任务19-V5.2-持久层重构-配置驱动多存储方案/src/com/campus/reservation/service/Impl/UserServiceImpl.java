@@ -1,5 +1,6 @@
-package com.campus.reservation.service;
+package com.campus.reservation.service.Impl;
 
+import com.campus.reservation.service.UserService;
 import com.campus.reservation.common.util.BusinessLock;
 import com.campus.reservation.common.annotation.OperationLog;
 
@@ -15,10 +16,10 @@ import com.campus.reservation.dao.UserDao;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Optional;
-import static com.campus.reservation.service.BusinessRules.isAdministrator;
-import static com.campus.reservation.service.BusinessRules.validateUsername;
-import static com.campus.reservation.service.BusinessRules.validatePassword;
-import static com.campus.reservation.service.BusinessRules.validateNotEmpty;
+import static com.campus.reservation.service.Impl.BusinessRules.isAdministrator;
+import static com.campus.reservation.service.Impl.BusinessRules.validateUsername;
+import static com.campus.reservation.service.Impl.BusinessRules.validatePassword;
+import static com.campus.reservation.service.Impl.BusinessRules.validateNotEmpty;
 
 /** 所有公开业务操作在共同锁内完成校验与保存，防止并发竞态。服务实现： 用户业务：默认管理员、注册和登录校验，持久化委托 UserDao。 */
 public class UserServiceImpl implements UserService {

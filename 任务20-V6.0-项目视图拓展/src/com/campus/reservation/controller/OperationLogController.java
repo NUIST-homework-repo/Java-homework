@@ -4,7 +4,7 @@ import com.campus.reservation.common.Result;
 import com.campus.reservation.entity.OperationLogRecord;
 import com.campus.reservation.entity.User;
 import com.campus.reservation.service.OperationLogService;
-import com.campus.reservation.service.OperationLogServiceImpl;
+import com.campus.reservation.service.Impl.OperationLogServiceImpl;
 import java.util.List;
 
 /** 日志控制器只转发；查询不加操作注解，防止查询日志递归生成日志。 */

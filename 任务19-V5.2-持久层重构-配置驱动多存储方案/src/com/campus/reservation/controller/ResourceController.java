@@ -4,7 +4,7 @@ import com.campus.reservation.entity.CampusResource;
 import com.campus.reservation.common.Result;
 import com.campus.reservation.entity.User;
 import com.campus.reservation.service.ResourceService;
-import com.campus.reservation.service.ResourceServiceImpl;
+import com.campus.reservation.service.Impl.ResourceServiceImpl;
 import java.io.IOException;
 import java.util.List;
 

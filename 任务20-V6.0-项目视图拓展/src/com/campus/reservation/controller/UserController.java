@@ -3,7 +3,7 @@ package com.campus.reservation.controller;
 import com.campus.reservation.common.Result;
 import com.campus.reservation.entity.User;
 import com.campus.reservation.service.UserService;
-import com.campus.reservation.service.UserServiceImpl;
+import com.campus.reservation.service.Impl.UserServiceImpl;
 import java.io.IOException;
 
 /** 用户控制器：经反射切面调用服务，接收视图参数，转发账号校验、登录与注册请求。 */

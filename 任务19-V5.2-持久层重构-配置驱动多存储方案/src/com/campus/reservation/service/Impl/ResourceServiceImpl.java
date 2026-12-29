@@ -1,5 +1,6 @@
-package com.campus.reservation.service;
+package com.campus.reservation.service.Impl;
 
+import com.campus.reservation.service.ResourceService;
 import com.campus.reservation.common.util.BusinessLock;
 import com.campus.reservation.common.annotation.OperationLog;
 
@@ -22,12 +23,12 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
-import static com.campus.reservation.service.BusinessRules.requireAdministrator;
-import static com.campus.reservation.service.BusinessRules.requireKnownUser;
-import static com.campus.reservation.service.BusinessRules.isAdministrator;
-import static com.campus.reservation.service.BusinessRules.validateResourceFields;
-import static com.campus.reservation.service.BusinessRules.hasPassedReservation;
-import static com.campus.reservation.service.BusinessRules.findResourceById;
+import static com.campus.reservation.service.Impl.BusinessRules.requireAdministrator;
+import static com.campus.reservation.service.Impl.BusinessRules.requireKnownUser;
+import static com.campus.reservation.service.Impl.BusinessRules.isAdministrator;
+import static com.campus.reservation.service.Impl.BusinessRules.validateResourceFields;
+import static com.campus.reservation.service.Impl.BusinessRules.hasPassedReservation;
+import static com.campus.reservation.service.Impl.BusinessRules.findResourceById;
 
 /** 所有公开业务操作在共同锁内完成校验与保存，防止并发竞态。服务实现： 资源业务：维护权限、字段校验和 PASS 删除保护，不接触控制台或 IO 流。 */
 public class ResourceServiceImpl implements ResourceService {

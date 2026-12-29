@@ -1,5 +1,6 @@
-package com.campus.reservation.service;
+package com.campus.reservation.service.Impl;
 
+import com.campus.reservation.service.ReserveRecordService;
 import com.campus.reservation.common.util.BusinessLock;
 import com.campus.reservation.common.annotation.OperationLog;
 
@@ -36,11 +37,11 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
-import static com.campus.reservation.service.BusinessRules.requireAdministrator;
-import static com.campus.reservation.service.BusinessRules.requireStudent;
-import static com.campus.reservation.service.BusinessRules.validateNotEmpty;
-import static com.campus.reservation.service.BusinessRules.hasPassedReservation;
-import static com.campus.reservation.service.BusinessRules.findResourceById;
+import static com.campus.reservation.service.Impl.BusinessRules.requireAdministrator;
+import static com.campus.reservation.service.Impl.BusinessRules.requireStudent;
+import static com.campus.reservation.service.Impl.BusinessRules.validateNotEmpty;
+import static com.campus.reservation.service.Impl.BusinessRules.hasPassedReservation;
+import static com.campus.reservation.service.Impl.BusinessRules.findResourceById;
 
 /** 所有公开业务操作在共同锁内完成校验与保存，防止并发竞态。服务实现： 预约业务及实时统计：协调资源和预约 DAO，报表仅在锁内取快照，聚合在锁外完成。 */
 public class ReserveRecordServiceImpl implements ReserveRecordService {

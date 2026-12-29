@@ -1,4 +1,4 @@
-"""使用指定 JDK 独立编译和测试任务19；所有业务数据隔离在忽略的 data 目录。"""
+"""使用指定 JDK 独立编译和测试任务20；所有业务数据隔离在忽略的 data 目录。"""
 from pathlib import Path
 import argparse
 import json
@@ -12,7 +12,7 @@ TASK = Path(__file__).resolve().parent.parent
 
 
 def main():
-    """默认不依赖其他任务；--baseline 额外核对保存的任务18源码。"""
+    """默认不依赖其他任务；--baseline 额外核对保存的任务19源码。"""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jdk', type=Path)
     parser.add_argument('--baseline', action='store_true')

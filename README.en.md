@@ -8,7 +8,7 @@ A campus resource reservation system developed for a comprehensive software cons
 
 This page is available in Chinese and English. Task documentation and original course materials remain in Chinese.
 
-Current status: Tasks 01–20 contain source code. Task 19 is **user-accepted, with source committed as `820d923`**. The user **accepted the Task 20 console migration**. The report and video are deferred at the user’s request. Task 16 source is `a5583d5`, with acceptance records in `0de645f`. Task 17 is **user-accepted (December 1, 2026), with source committed as `6426578`**; its acceptance record is included in `c503571`. Mac IDEA startup and normal exit are verified for Tasks 17 and 18; Service / ServiceImpl naming and back navigation are retained. Historical VPP work for Tasks 10 and 13 remains outstanding.
+Current status: Tasks 01–20 contain source code. Task 19 is **user-accepted, with source committed as `820d923`**. The user **accepted the Task 20 console migration and Web view**. The report and video are deferred at the user’s request. Task 16 source is `a5583d5`, with acceptance records in `0de645f`. Task 17 is **user-accepted (December 1, 2026), with source committed as `6426578`**; its acceptance record is included in `c503571`. Mac IDEA startup and normal exit are verified for Tasks 17 and 18; Service / ServiceImpl naming and back navigation are retained. Historical VPP work for Tasks 10 and 13 remains outstanding.
 
 ## Service Naming Update — November 16, 2026
 
@@ -144,7 +144,7 @@ Run `sh run.sh` or `python3 tests/run-tests.py` inside Task 18. Press Enter to r
 
 ## Task 19 Dual Storage and Remaining Deliverables — December 13, 2026
 
-The user approved the MySQL/JDBC bonus scope. Built incrementally on accepted Task 18 commit `c503571`, Task 19 adds three DAO interfaces, File/DB implementations, configuration-driven factories, safe file recovery and explicit offline migration. All 7 entity and 9 service source files remain byte-for-byte identical. File mode is the default; changing storageType to db and restarting selects MySQL without changing business code. Database failures do not silently fall back to different file accounts.
+The user approved the MySQL/JDBC bonus scope. Built incrementally on accepted Task 18 commit `c503571`, Task 19 adds three DAO interfaces, File/DB implementations, configuration-driven factories, safe file recovery and explicit offline migration. At acceptance, all 7 entity and 9 service files matched Task 18 byte for byte. File mode is the default; changing storageType to db and restarting selects MySQL without changing business code. Database failures do not silently fall back to different file accounts.
 
 File and real MySQL8.0.44 suites pass on JDK17.0.18 with --release 8: 65 concurrency checks and 41 reloaded reservations in each mode, 136 collection-monitor checks, 200 baseline checks across 15 paired sessions, 274 navigation checks across 47 sessions, and 98 configuration/recovery/migration checks. JDK8 runtime and Windows execution were not tested. The original 1 account, 1 resource, 0 reservations and 2 log entries were backed up and migrated to independent Task 19 files; business records were also imported into the dedicated database. Isolated login/query/restart and idempotence checks pass; Task 18 source and business data remain unchanged.
 
@@ -152,9 +152,11 @@ The dedicated local MySQL instance and IDEA configuration “任务19 - V5.2” 
 
 See the [Task 19 README](任务19-V5.2-持久层重构-配置驱动多存储方案/README.md) and [UML index](任务19-V5.2-持久层重构-配置驱动多存储方案/docs/uml/README.md) for commands, evidence, data boundaries and acceptance steps.
 
-## Task 20 Console Migration
+## Task 20 Console Migration and Web View
 
-Run `sh run.sh` in Task 20 or select “任务20 - 控制台” in the local IDEA project. All 127 project files other than the stage README match Task 19. The V5.2 banner and independent Task 20 data are retained. No features were added; final materials are deferred. See [migration and verification notes](任务20-V6.0-项目视图拓展/README.md).
+Run `sh run.sh` in Task 20 or select “任务20 - 控制台” in the local IDEA project. The Web view runs separately with `sh run-web.sh`. The V5.2 banner and independent Task 20 data are retained. Final materials are deferred. See [migration and verification notes](任务20-V6.0-项目视图拓展/README.md).
+
+**Tasks 19 and 20 only:** Service interfaces remain in `service`; implementations and internal validation moved to `service.Impl`. Both source trees match. Regression tests passed and the user accepted the package change.
 
 ## Global Navigation (November 13, 2026)
 

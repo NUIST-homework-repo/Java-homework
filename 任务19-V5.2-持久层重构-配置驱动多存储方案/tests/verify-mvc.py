@@ -1,4 +1,4 @@
-"""核对任务17→18的源码增量边界与原业务控制台等价性；此项需要仓库内基线。"""
+"""核对任务18→19的源码增量边界与原业务控制台等价性；此项需要仓库内基线。"""
 from pathlib import Path
 import re
 import shutil
@@ -30,10 +30,23 @@ if not (baseline / 'src').is_dir():
 allowed = {'view/MainView.java', 'view/ConsoleView.java', 'SystemMain.java', 'dao/DaoFactory.java', 'dao/UserDao.java', 'dao/ResourceDao.java', 'dao/ReserveRecordDao.java'}
 for path in (baseline / package).rglob('*.java'):
     relative = path.relative_to(baseline / package).as_posix()
+    # 按本次分包规则推导期望源码，只允许变更包声明和导入，不跳过业务方法对比。
     target = task / package / relative
+    expected = path.read_bytes()
+    if path.parent.name == 'service' and (path.name.endswith('ServiceImpl.java') or path.name == 'BusinessRules.java'):
+        target = target.parent / 'Impl' / path.name
+        expected = expected.replace(b'package com.campus.reservation.service;', b'package com.campus.reservation.service.Impl;')
+        if path.name.endswith('ServiceImpl.java'):
+            newline = b'\r\n' if b'\r\n' in expected else b'\n'
+            interface = b'import com.campus.reservation.service.' + path.stem[:-4].encode() + b';'
+            expected = expected.replace(b'import ', interface + newline + b'import ', 1)
+        expected = expected.replace(b'service.BusinessRules.', b'service.Impl.BusinessRules.')
+    elif path.parent.name == 'controller':
+        expected = re.sub(rb'import com\.campus\.reservation\.service\.(\w+ServiceImpl);',
+                          rb'import com.campus.reservation.service.Impl.\1;', expected)
     check(target.is_file(), relative + ' inherited')
     if relative not in allowed:
-        check(path.read_bytes() == target.read_bytes(), relative + ' unchanged')
+        check(expected == target.read_bytes(), relative + ' unchanged')
 
 for path in (task / package).rglob('*.java'):
     text = path.read_text(encoding='utf-8-sig')

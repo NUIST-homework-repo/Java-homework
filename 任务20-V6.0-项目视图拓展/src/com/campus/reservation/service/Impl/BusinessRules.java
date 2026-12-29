@@ -1,4 +1,4 @@
-package com.campus.reservation.service;
+package com.campus.reservation.service.Impl;
 
 import com.campus.reservation.enums.ResourceStatus;
 import com.campus.reservation.entity.CampusResource;
